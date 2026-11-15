@@ -1,0 +1,5 @@
+name = "cryptoerase-proofs"
+defaultTargets = ["CryptoErase"]
+
+[[lean_lib]]
+name = "CryptoErase"

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Rescan during another drive's controller erase.** A drive erased by the PERC/MegaRAID controller that had not come back halfway through `RAIDWait` asked the SCSI host to rescan, outside the lock that serializes controller erases. If another drive's erase had just removed its disk from the kernel and was about to set the drive unconfigured good, the rescan added that disk back, and the controller then hid the drive: the kernel had a disk it could not read (I/O errors in the kernel log). Erase results were not affected. The rescan now waits for the lock. Found with a TLA+ model of the controller erase (`formal/tla`).
+- `formal/`: a TLA+ model of the controller erase, and Lean 4 proofs that `sampleOffsets` places exactly `min(n, total)` distinct markers inside the device, first and last chunk included, and that `CompareVersions` is a total preorder.
+- New fuzz targets check the same properties against the code: `FuzzCompareVersionsTransitive`, `FuzzVerdict` (drive and report verdicts, exit codes), `FuzzPlanRAID` (a virtual disk the OS uses is never deleted; every drive the OS cannot see is exposed or the controller skipped) and `perc.FuzzEraseOutcome`.
+
 ## v0.8.2 (2026-10-22)
 
 - **Intel P4510/P4610 firmware floor lowered from VDV10184 to VDV10182.** A P4510 (SSDPE2KX010T8) on VDV10183 was `FAIL`: "firmware VDV10183 is below VDV10184". The floor now follows INTEL-SA-00535 (CVE-2021-0148, fixed in VDV10182) alone. For unfixed drives Intel's workaround is a block erase, so a cryptographic erase alone is not enough on them. SOLIDIGM-SA-00563 (VDV10184) no longer sets the floor: its CVEs are denial of service, privilege escalation and attacks that need physical access, and the one about erasing (CVE-2021-33082) is in Sanitize Block Erase, for which the advisory recommends a cryptographic erase. The Dell firmware line (VDV1DP25) is unchanged.

@@ -516,3 +516,48 @@ func TestPERC11NonRAIDDrive(t *testing.T) {
 		t.Fatalf("calls %s", got)
 	}
 }
+
+// TestWaitPERCDriveRescanWaitsForLock checks that the rescan in
+// waitPERCDrive waits while another drive's erase holds percMu (between
+// detachSCSI and "set good", a rescan would add that drive's disk back),
+// and that a disk the late rescan brings back is still found after
+// RAIDWait has passed (formal/tla/PercErase.tla).
+func TestWaitPERCDriveRescanWaitsForLock(t *testing.T) {
+	sys := t.TempDir()
+	scan := filepath.Join(sys, "class/scsi_host/host0/scan")
+	write(t, filepath.Join(sys, "class/scsi_host/host0/proc_name"), "megaraid_sas\n")
+	if err := os.MkdirAll(filepath.Join(sys, "block"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	r := defaultRunner(t)
+	r.opts.SysfsRoot = sys
+	r.opts.RAIDWait = 100 * time.Millisecond
+	d := perc.Drive{Slot: "252:1", WWN: "5000c500a1b2c3d4"}
+
+	r.percMu.Lock() // another drive's erase
+	got := make(chan string, 1)
+	go func() { got <- r.waitPERCDrive(context.Background(), d, "host0") }()
+	time.Sleep(3 * r.opts.RAIDWait)
+	if _, err := os.Stat(scan); err == nil {
+		t.Fatal("rescanned while another drive's erase held percMu")
+	}
+	select {
+	case name := <-got:
+		t.Fatalf("returned %q before the rescan", name)
+	default:
+	}
+	// The disk is back by the time the rescan runs.
+	write(t, filepath.Join(sys, "block/sdc/device/wwid"), "naa.5000c500a1b2c3d4\n")
+	r.percMu.Unlock()
+	select {
+	case name := <-got:
+		if name != "sdc" {
+			t.Fatalf("got %q, want sdc", name)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("waitPERCDrive did not return")
+	}
+	if b, err := os.ReadFile(scan); err != nil || string(b) != "- - -" {
+		t.Fatalf("scan: %q %v", b, err)
+	}
+}

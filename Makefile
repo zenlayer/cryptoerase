@@ -9,10 +9,11 @@ FUZZTIME    ?= 30s
 
 # package:FuzzTarget pairs, one fuzz run each.
 FUZZ_TARGETS := \
-	.:FuzzCompareVersions .:FuzzParseFirmwarePolicy .:FuzzSampleOffsets \
+	.:FuzzCompareVersions .:FuzzCompareVersionsTransitive .:FuzzParseFirmwarePolicy .:FuzzSampleOffsets \
+	.:FuzzVerdict .:FuzzPlanRAID \
 	./ata:FuzzParseIstdout ./ata:FuzzParseIdentify ./ata:FuzzParseSanitizeStatus \
 	./nvme:FuzzParsers ./nvme:FuzzFormatSpecCDW10 \
-	./tcg:FuzzParseLevel0 ./perc:FuzzParse ./perc:FuzzParseEvents ./scsi:FuzzControlPage ./scsi:FuzzParseSanitizeStatus
+	./tcg:FuzzParseLevel0 ./perc:FuzzParse ./perc:FuzzParseEvents ./perc:FuzzEraseOutcome ./scsi:FuzzControlPage ./scsi:FuzzParseSanitizeStatus
 
 .PHONY: all build test vet fmt-check tidy-check golangci vulncheck actionlint lint cover fuzz integration release examples clean
 
