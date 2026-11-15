@@ -1,7 +1,7 @@
 name: release
 
-# Publishes static linux/amd64 and linux/arm64 binaries, SHA256SUMS and SLSA
-# build provenance as a GitHub release. It runs when
+# Publishes static linux/amd64 and linux/arm64 binaries, SHA256SUMS and, on a
+# public repository, SLSA build provenance as a GitHub release. It runs when
 #   - a commit on main sets cryptoerase.Version to a version that has no tag
 #     yet: the release and its tag vX.Y.Z are created on that commit; or
 #   - a tag vX.Y.Z is pushed, or a release with a new tag is published in the
@@ -51,7 +51,12 @@ jobs:
               exit 0
             fi
           fi
-          echo "Releasing $tag"
+          # Artifact attestations on a private repository need GitHub
+          # Enterprise Cloud; the release is published without them there.
+          private="$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)"
+          echo "PRIVATE=$private" >> "$GITHUB_ENV"
+          echo "attest=$([ "$private" = false ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag (private repository: $private)"
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "release=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
@@ -92,7 +97,7 @@ jobs:
             *) echo "::error::unexpected version output"; exit 1 ;;
           esac
       - name: Attest build provenance
-        if: steps.plan.outputs.release == 'true'
+        if: steps.plan.outputs.release == 'true' && steps.plan.outputs.attest == 'true'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/cryptoerase-linux-*
@@ -110,7 +115,9 @@ jobs:
             echo
             echo '```sh'
             echo "sha256sum -c SHA256SUMS --ignore-missing"
-            echo "gh attestation verify cryptoerase-linux-amd64 --repo ${GITHUB_REPOSITORY}"
+            if [ "$PRIVATE" = false ]; then
+              echo "gh attestation verify cryptoerase-linux-amd64 --repo ${GITHUB_REPOSITORY}"
+            fi
             echo '```'
           } > "$RUNNER_TEMP/body.md"
           title="cryptoerase $TAG"

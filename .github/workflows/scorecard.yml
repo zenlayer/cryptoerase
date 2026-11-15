@@ -10,10 +10,33 @@ on:
 permissions: read-all
 
 jobs:
+  # Scorecard needs a public repository: it publishes to the OpenSSF API,
+  # and code scanning uploads on a private one need GitHub Advanced
+  # Security. github.event.repository is empty on schedule, so ask the API.
+  visibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      public: ${{ steps.v.outputs.public }}
+    steps:
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          private="$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)"
+          echo "private=$private"
+          if [ "$private" = false ]; then echo "public=true" >> "$GITHUB_OUTPUT"; fi
+
   analysis:
+    needs: visibility
+    if: needs.visibility.outputs.public == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
+      contents: read
+      actions: read
       security-events: write # upload SARIF to code scanning
       id-token: write # publish results to the OpenSSF API
     steps:
