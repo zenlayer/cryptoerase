@@ -310,6 +310,11 @@ func (r *runner) eventsSince(ctx context.Context, pe PERCEraser, c int, base uin
 
 // waitPERCDrive waits for a drive set back to JBOD to reappear as a disk,
 // asking the SCSI host to rescan halfway through the wait.
+//
+// The rescan holds percMu. Without it, it could run while another drive's
+// erase holds the lock between detachSCSI and "set good": the rescan would
+// add that drive's disk back just before the controller hides it, leaving
+// the kernel a disk it cannot read (formal/tla/PercErase.tla).
 func (r *runner) waitPERCDrive(ctx context.Context, d perc.Drive, host string) string {
 	start := time.Now()
 	scanned := false
@@ -318,8 +323,11 @@ func (r *runner) waitPERCDrive(ctx context.Context, d perc.Drive, host string) s
 			return name
 		}
 		if !scanned && time.Since(start) >= r.opts.RAIDWait/2 {
+			r.percMu.Lock()
 			r.rescanSCSI(host)
+			r.percMu.Unlock()
 			scanned = true
+			continue // the wait for the lock may have used up RAIDWait
 		}
 		if time.Since(start) >= r.opts.RAIDWait || sleep(ctx, min(time.Second, r.opts.RAIDWait/10+time.Millisecond)) != nil {
 			return ""
