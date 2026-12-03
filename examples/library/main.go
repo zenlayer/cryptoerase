@@ -11,7 +11,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/rayy3535/cryptoerase"
+	"github.com/zenlayer/cryptoerase"
 )
 
 func main() {

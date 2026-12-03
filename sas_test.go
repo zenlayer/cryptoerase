@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rayy3535/cryptoerase/scsi"
+	"github.com/zenlayer/cryptoerase/scsi"
 )
 
 // sasDisk adds a SAS SSD on an HBA (seen: Seagate Nytro XS1920LE70134 on a

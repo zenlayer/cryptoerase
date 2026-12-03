@@ -2,7 +2,7 @@
 
 // Command cryptoerase cryptographically erases the NVMe and SATA SSDs of a
 // server and writes a JSON evidence report. It is a thin wrapper around
-// package github.com/rayy3535/cryptoerase.
+// package github.com/zenlayer/cryptoerase.
 //
 //	cryptoerase --inventory [flags]   detect and plan, no writes
 //	cryptoerase --yes [flags]         erase
@@ -31,9 +31,9 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/rayy3535/cryptoerase"
-	"github.com/rayy3535/cryptoerase/ata"
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase"
+	"github.com/zenlayer/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 type stringList []string

@@ -53,8 +53,8 @@ hdparm -V || (apt update && apt install -y hdparm && hdparm -V)
 
 ```
 cd ~
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/SHA256SUMS
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 install -m 755 cryptoerase-linux-amd64 cryptoerase
 ```
@@ -151,8 +151,8 @@ sync
 在另一台能上网的 Windows 电脑上，打开 PowerShell：
 
 ```
-curl.exe -LO https://github.com/rayy3535/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
-curl.exe -LO https://github.com/rayy3535/cryptoerase/releases/latest/download/SHA256SUMS
+curl.exe -LO https://github.com/zenlayer/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
+curl.exe -LO https://github.com/zenlayer/cryptoerase/releases/latest/download/SHA256SUMS
 Get-FileHash cryptoerase-linux-amd64 -Algorithm SHA256
 type SHA256SUMS
 ```

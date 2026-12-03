@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/scsi"
+	"github.com/zenlayer/cryptoerase/scsi"
 )
 
 // onSASTransport reports whether a SCSI disk is a SAS end device: a drive

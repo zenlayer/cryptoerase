@@ -5,11 +5,11 @@ package cryptoerase
 import (
 	"time"
 
-	"github.com/rayy3535/cryptoerase/ata"
-	"github.com/rayy3535/cryptoerase/nvme"
-	"github.com/rayy3535/cryptoerase/perc"
-	"github.com/rayy3535/cryptoerase/scsi"
-	"github.com/rayy3535/cryptoerase/tcg"
+	"github.com/zenlayer/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/nvme"
+	"github.com/zenlayer/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/scsi"
+	"github.com/zenlayer/cryptoerase/tcg"
 )
 
 // Schema identifies the report format.

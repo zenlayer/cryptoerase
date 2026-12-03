@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rayy3535/cryptoerase"
-	"github.com/rayy3535/cryptoerase/ata"
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase"
+	"github.com/zenlayer/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // fakeRun replaces the library for one test and records the Options it got.

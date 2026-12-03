@@ -6,10 +6,10 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/rayy3535/cryptoerase/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/rayy3535/cryptoerase/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/rayy3535/cryptoerase/actions/workflows/codeql.yml"><img alt="codeql" src="https://github.com/rayy3535/cryptoerase/actions/workflows/codeql.yml/badge.svg"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/rayy3535/cryptoerase"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/rayy3535/cryptoerase/badge"></a>
-  <a href="https://pkg.go.dev/github.com/rayy3535/cryptoerase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/rayy3535/cryptoerase.svg"></a>
+  <a href="https://github.com/zenlayer/cryptoerase/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/zenlayer/cryptoerase/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/zenlayer/cryptoerase/actions/workflows/codeql.yml"><img alt="codeql" src="https://github.com/zenlayer/cryptoerase/actions/workflows/codeql.yml/badge.svg"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/zenlayer/cryptoerase"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/zenlayer/cryptoerase/badge"></a>
+  <a href="https://pkg.go.dev/github.com/zenlayer/cryptoerase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/zenlayer/cryptoerase.svg"></a>
 </p>
 
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
@@ -24,7 +24,7 @@ Drive makers and suppliers: [check whether your drives support cryptographic era
 ## Library
 
 ```sh
-go get github.com/rayy3535/cryptoerase@latest
+go get github.com/zenlayer/cryptoerase@latest
 ```
 
 The program runs as root, and needs `hdparm` for SATA drives and `perccli64`/`storcli64` for PERC/MegaRAID controllers on the server: see [Dependencies](#dependencies).
@@ -85,8 +85,8 @@ The full program is [examples/library/main.go](examples/library/main.go).
 ## Command line
 
 ```sh
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/SHA256SUMS
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing && install -m 755 cryptoerase-linux-amd64 cryptoerase
 
 ./cryptoerase --inventory --raid-reset                 # plan; changes nothing
@@ -123,7 +123,7 @@ case $? in
 esac
 ```
 
-Optional provenance check: `gh attestation verify cryptoerase-linux-amd64 --repo rayy3535/cryptoerase` ([SLSA](https://slsa.dev/spec/v1.0/provenance)). From source: `go install github.com/rayy3535/cryptoerase/cmd/cryptoerase@latest`.
+Optional provenance check, for releases after v0.8.3: `gh attestation verify cryptoerase-linux-amd64 --repo zenlayer/cryptoerase` ([SLSA](https://slsa.dev/spec/v1.0/provenance)). v0.8.3 was published from a private repository without build provenance; verify it with `SHA256SUMS` alone. From source: `go install github.com/zenlayer/cryptoerase/cmd/cryptoerase@latest`.
 
 ## Dependencies
 

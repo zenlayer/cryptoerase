@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/perc"
-	"github.com/rayy3535/cryptoerase/scsi"
+	"github.com/zenlayer/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/scsi"
 )
 
 // fakeRAID is a PERC controller: deleting a virtual disk removes its SCSI

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/ata"
 )
 
 func (r *runner) scsiDrive(ctx context.Context, name string) *DriveRecord {
