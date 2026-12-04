@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 type runner struct {

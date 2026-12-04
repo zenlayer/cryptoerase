@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/nvme"
-	"github.com/rayy3535/cryptoerase/tcg"
+	"github.com/zenlayer/cryptoerase/nvme"
+	"github.com/zenlayer/cryptoerase/tcg"
 )
 
 var errStalled = errors.New("progress stalled")

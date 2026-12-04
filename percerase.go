@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // PERCEraser has a PERC/MegaRAID controller crypto-erase one of its drives.

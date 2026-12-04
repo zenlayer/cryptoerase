@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // readyHost has a PERC with no disk visible to the OS: a drive in state

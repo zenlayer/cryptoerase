@@ -6,10 +6,10 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/rayy3535/cryptoerase/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/rayy3535/cryptoerase/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/rayy3535/cryptoerase/actions/workflows/codeql.yml"><img alt="codeql" src="https://github.com/rayy3535/cryptoerase/actions/workflows/codeql.yml/badge.svg"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/rayy3535/cryptoerase"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/rayy3535/cryptoerase/badge"></a>
-  <a href="https://pkg.go.dev/github.com/rayy3535/cryptoerase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/rayy3535/cryptoerase.svg"></a>
+  <a href="https://github.com/zenlayer/cryptoerase/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/zenlayer/cryptoerase/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/zenlayer/cryptoerase/actions/workflows/codeql.yml"><img alt="codeql" src="https://github.com/zenlayer/cryptoerase/actions/workflows/codeql.yml/badge.svg"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/zenlayer/cryptoerase"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/zenlayer/cryptoerase/badge"></a>
+  <a href="https://pkg.go.dev/github.com/zenlayer/cryptoerase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/zenlayer/cryptoerase.svg"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | 简体中文</p>
@@ -24,7 +24,7 @@
 ## 库
 
 ```sh
-go get github.com/rayy3535/cryptoerase@latest
+go get github.com/zenlayer/cryptoerase@latest
 ```
 
 程序需要以 root 运行；服务器上有 SATA 盘时需要 `hdparm`，有 PERC/MegaRAID 阵列卡时需要 `perccli64` 或 `storcli64`，见[依赖](#依赖)。
@@ -85,8 +85,8 @@ os.Exit(rep.ExitCode()) // 0 PASS, 1 FAIL, 2 INCOMPLETE (some drives UNHANDLED)
 ## 命令行
 
 ```sh
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
-wget https://github.com/rayy3535/cryptoerase/releases/latest/download/SHA256SUMS
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/cryptoerase-linux-amd64
+wget https://github.com/zenlayer/cryptoerase/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing && install -m 755 cryptoerase-linux-amd64 cryptoerase
 
 ./cryptoerase --inventory --raid-reset                 # 只做计划，不改任何东西
@@ -123,7 +123,7 @@ case $? in
 esac
 ```
 
-可选的来源校验：`gh attestation verify cryptoerase-linux-amd64 --repo rayy3535/cryptoerase`（[SLSA](https://slsa.dev/spec/v1.0/provenance)）。从源码安装：`go install github.com/rayy3535/cryptoerase/cmd/cryptoerase@latest`。
+可选的来源校验（适用于 v0.8.3 之后的版本）：`gh attestation verify cryptoerase-linux-amd64 --repo zenlayer/cryptoerase`（[SLSA](https://slsa.dev/spec/v1.0/provenance)）。v0.8.3 是从私有仓库发布的，没有构建来源证明，只用 `SHA256SUMS` 校验。从源码安装：`go install github.com/zenlayer/cryptoerase/cmd/cryptoerase@latest`。
 
 ## 依赖
 

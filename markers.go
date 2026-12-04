@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/rayy3535/cryptoerase/blockdev"
+	"github.com/zenlayer/cryptoerase/blockdev"
 )
 
 const chunk = 1 << 20 // marker size: 1 MiB, aligned for any logical block size

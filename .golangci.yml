@@ -65,4 +65,4 @@ formatters:
     - goimports
   settings:
     goimports:
-      local-prefixes: [github.com/rayy3535/cryptoerase]
+      local-prefixes: [github.com/zenlayer/cryptoerase]

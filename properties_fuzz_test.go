@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // FuzzCompareVersionsTransitive checks transitivity, which

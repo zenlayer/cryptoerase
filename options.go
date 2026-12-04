@@ -39,11 +39,11 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/ata"
-	"github.com/rayy3535/cryptoerase/blockdev"
-	"github.com/rayy3535/cryptoerase/nvme"
-	"github.com/rayy3535/cryptoerase/perc"
-	"github.com/rayy3535/cryptoerase/scsi"
+	"github.com/zenlayer/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/blockdev"
+	"github.com/zenlayer/cryptoerase/nvme"
+	"github.com/zenlayer/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/scsi"
 )
 
 // Version of the library and CLI.

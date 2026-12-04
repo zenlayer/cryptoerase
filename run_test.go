@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/nvme"
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/nvme"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 func TestMixedHost(t *testing.T) {

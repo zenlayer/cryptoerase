@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/ata"
-	"github.com/rayy3535/cryptoerase/blockdev"
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/ata"
+	"github.com/zenlayer/cryptoerase/blockdev"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 func (f *fakeRAID) event(desc string, did *int) {

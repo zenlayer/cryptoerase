@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // RAIDResetter changes a RAID controller's configuration. *perc.Lister

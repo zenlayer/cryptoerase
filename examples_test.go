@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rayy3535/cryptoerase/perc"
+	"github.com/zenlayer/cryptoerase/perc"
 )
 
 // TestExamples checks that examples/*.json match what a simulated host

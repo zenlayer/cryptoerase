@@ -26,8 +26,8 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/rayy3535/cryptoerase/blockdev"
-	"github.com/rayy3535/cryptoerase/nvme"
+	"github.com/zenlayer/cryptoerase/blockdev"
+	"github.com/zenlayer/cryptoerase/nvme"
 )
 
 func needRoot(t *testing.T) {

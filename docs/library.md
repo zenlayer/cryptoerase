@@ -1,6 +1,6 @@
 # Library
 
-The package is `github.com/rayy3535/cryptoerase`; API documentation is on [pkg.go.dev](https://pkg.go.dev/github.com/rayy3535/cryptoerase).
+The package is `github.com/zenlayer/cryptoerase`; API documentation is on [pkg.go.dev](https://pkg.go.dev/github.com/zenlayer/cryptoerase).
 
 A complete program that plans and then erases with the RAID reset is in [examples/library/main.go](../examples/library/main.go); the README walks through it.
 
