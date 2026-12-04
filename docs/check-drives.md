@@ -1,7 +1,5 @@
 # Check whether drives support cryptographic erase
 
-English | [简体中文](check-drives.zh-CN.md)
-
 This guide is for drive makers and used-drive suppliers who want to check, on their own machines, whether a batch of drives can be cryptographically erased with cryptoerase.
 
 - **Read-only.** `--inventory` reads each drive's identity and erase capabilities. It writes nothing, erases nothing and changes no data.
