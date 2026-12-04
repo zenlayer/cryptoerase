@@ -8,7 +8,7 @@ cryptoerase is a static Go binary with no shared-library or Go-module dependenci
 | [hdparm](#hdparm) 9.56 or later | A SATA drive is present, or `--raid-reset` is given | The run stops before changing anything (exit 1, no report) |
 | [perccli64 or storcli64](#raid-controller-cli) | A Dell PERC / Broadcom MegaRAID controller (`megaraid_sas`) is present, or `--raid-reset` is given | The run stops before changing anything (exit 1, no report) |
 
-NVMe drives, and SAS drives on an HBA, need neither program. SATA drives on AHCI or an HBA such as smartpqi need only hdparm. The check runs before anything is written, and ignores disks that are excluded, in use by the running OS, removable, USB or empty.
+NVMe drives, and SAS drives on an HBA, need neither program. SATA drives on AHCI or an HBA such as smartpqi need only hdparm. The check runs before anything is written, and ignores disks that are excluded, in use by the running OS, removable, USB or empty. The error names the missing program and the disk that needs it.
 
 ## hdparm
 

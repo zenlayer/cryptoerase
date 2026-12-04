@@ -3,7 +3,6 @@
 - [Erase methods](#erase-methods)
 - [Verification](#verification)
 - [How it talks to the drives](#how-it-talks-to-the-drives)
-- [Required tools](#required-tools)
 - [RAID controllers](#raid-controllers)
 - [Drives the controller erases](#drives-the-controller-erases)
 - [Firmware floor](#firmware-floor)
@@ -51,14 +50,6 @@ The write handle used for the markers stays open until the erase command has fin
   - Only a SAS end device (its sysfs path goes through `end_device-…`) is sanitized. A RAID controller's logical volume, or a Fibre Channel or iSCSI LUN of a shared array, is never sent SANITIZE; it is `UNHANDLED`.
 - **Dell PERC / Broadcom MegaRAID:** through `perccli64`, `perccli`, `storcli64` or `storcli`, using JSON output. The exception is the event log, which the CLI prints as text even when asked for JSON.
   - perccli manages Dell PERC controllers only; Broadcom-branded and OEM controllers (Inspur, Supermicro, Lenovo, …) need storcli. With several installed, the tool uses the first that sees a controller (`show ctrlcount`). `--raid-cli` overrides the search.
-
-## Required tools
-
-Before anything is written, the tool checks that it has what this host needs:
-- hdparm, when SATA drives are present;
-- the controller CLI, when a PERC/MegaRAID controller is present or `--raid-reset` is given.
-
-Excluded, in-use, removable and USB disks do not count. If a tool is missing, the run stops with exit code 1, naming the tool and the disk that needs it, and writes no report. Where to get each tool and every command it is asked to run: [dependencies.md](dependencies.md).
 
 ## RAID controllers
 

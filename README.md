@@ -12,8 +12,6 @@
   <a href="https://pkg.go.dev/github.com/zenlayer/cryptoerase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/zenlayer/cryptoerase.svg"></a>
 </p>
 
-<p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
-
 Cryptographic erase for every drive in a Linux server, with a JSON evidence report. NVMe, SATA, SAS on an HBA, and SATA/SAS behind Dell PERC or Broadcom MegaRAID controllers. A Go library plus a command-line tool.
 
 Drive makers and suppliers: [check whether your drives support cryptographic erase](docs/check-drives.md), step by step, read-only.
@@ -127,21 +125,14 @@ Optional provenance check, for releases after v0.8.3: `gh attestation verify cry
 
 ## Dependencies
 
-A static binary; on the server it needs root and, depending on the drives, up to two programs:
+Linux on amd64 or arm64, root, and up to two programs, depending on the drives:
 
-| Program | Needed when | Get it | Found via |
-|---|---|---|---|
-| `hdparm` 9.56+ | SATA drives are present, or `--raid-reset` | `apt install hdparm` / `dnf install hdparm` | `$PATH`, or `--hdparm PATH` |
-| `perccli64` | Dell PERC controller | Dell support site, "PERC CLI" | `$PATH`, `/opt/MegaRAID/perccli`, or `--raid-cli PATH` |
-| `storcli64` | Broadcom, LSI or OEM MegaRAID controller (perccli does not see these) | Broadcom support site, "StorCLI" | `$PATH`, `/opt/MegaRAID/storcli`, or `--raid-cli PATH` |
+| Program | Needed when | Get it |
+|---|---|---|
+| `hdparm` 9.56+ | SATA drives are present, or `--raid-reset` | `apt install hdparm` / `dnf install hdparm` |
+| `perccli64` (Dell PERC) or `storcli64` (other MegaRAID) | A PERC/MegaRAID controller is present, or `--raid-reset` | Dell support site, "PERC CLI" / Broadcom support site, "StorCLI" |
 
-- NVMe drives, and SAS drives on an HBA, need neither program: the tool talks to them through the kernel. SATA drives on AHCI or an HBA such as smartpqi need only hdparm.
-- `--raid-reset` needs hdparm and a controller CLI, since the drives it exposes are not visible beforehand.
-- A missing program stops the run before anything is changed: exit code 1, no report, and the message names the program and the disk that needs it.
-- Not needed: nvme-cli, sg3_utils, sdparm, smartmontools, sedutil-cli, MegaCli, arcconf.
-- Linux on amd64 or arm64, with `/sys` and `/proc` mounted.
-
-Every command it runs, and the kernel interfaces it uses: [docs/dependencies.md](docs/dependencies.md).
+If one is missing, the run stops before changing anything. Where they are looked up, every command run and the kernel interfaces used: [docs/dependencies.md](docs/dependencies.md).
 
 ## What it erases
 
